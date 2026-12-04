@@ -2,6 +2,8 @@
 
 [![CMake](https://github.com/stillwater-sc/mp-ode/actions/workflows/cmake.yml/badge.svg)](https://github.com/stillwater-sc/mp-ode/actions/workflows/cmake.yml)
 
+Documentation: https://stillwater-sc.github.io/mp-ode/
+
 **Mixed-precision Ordinary Differential Equation solvers.** mp-ode composes two
 header-only libraries — [MTL5](https://github.com/stillwater-sc/mtl5) for linear
 algebra and [Universal](https://github.com/stillwater-sc/universal) for
@@ -41,6 +43,7 @@ applications/euler_precision/   # forward Euler accuracy across precisions
 include/sw/mp_ode/              # shared composition-layer headers
 tests/                          # smoke tests
 docs/roadmap.md                 # milestones and known integration work
+docs-site/                      # Astro/Starlight documentation site
 ```
 
 ## License
