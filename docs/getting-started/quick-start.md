@@ -1,7 +1,4 @@
----
-title: Quick Start
-description: Run the forward-Euler precision demo and see the value-type-generic integrator pattern
----
+# Quick Start
 
 This guide runs the `euler_precision` demo and walks through the pattern it
 demonstrates: the integrator is value-type generic, and the number system is a
@@ -9,7 +6,7 @@ template parameter.
 
 ## Run the demo
 
-After [building](/mp-ode/getting-started/installation/):
+After [building](installation.md):
 
 ```bash
 ./build/applications/euler_precision/euler_precision
@@ -64,6 +61,6 @@ The Universal types come from their headers:
 
 ## Next steps
 
-The [roadmap](/mp-ode/roadmap/milestones/) lays out the value-type-generic
+The [roadmap](../roadmap.md) lays out the value-type-generic
 integrator library (Euler, RK4, adaptive RK45, and implicit steppers driving
 MTL5 linear solvers) and the mixed-precision studies that follow.

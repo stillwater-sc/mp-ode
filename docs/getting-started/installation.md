@@ -1,7 +1,4 @@
----
-title: Installation
-description: How to build mp-ode and run its smoke test
----
+# Installation
 
 mp-ode is a header-only C++20 library. Its two dependencies,
 [MTL5](https://github.com/stillwater-sc/mtl5) (linear algebra) and
@@ -62,6 +59,6 @@ cmake -B build \
 applications/euler_precision/   # forward Euler accuracy across precisions
 include/sw/mp_ode/              # shared composition-layer headers
 tests/                          # smoke tests
-docs/roadmap.md                 # milestones and known integration work
-docs-site/                      # this documentation site
+docs/                           # documentation pages (the site's sources)
+docs-site/                      # Astro/Starlight site generated from docs/
 ```

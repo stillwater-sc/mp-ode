@@ -42,8 +42,8 @@ cmake -B build \
 applications/euler_precision/   # forward Euler accuracy across precisions
 include/sw/mp_ode/              # shared composition-layer headers
 tests/                          # smoke tests
-docs/roadmap.md                 # milestones and known integration work
-docs-site/                      # Astro/Starlight documentation site
+docs/                           # documentation pages, incl. roadmap.md
+docs-site/                      # Astro/Starlight site generated from docs/
 ```
 
 ## License

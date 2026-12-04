@@ -21,7 +21,10 @@ export default defineConfig({
         { icon: 'github', label: 'GitHub', href: 'https://github.com/stillwater-sc/mp-ode' },
       ],
       editLink: {
-        baseUrl: 'https://github.com/stillwater-sc/mp-ode/edit/main/docs-site/',
+        // Turns the edit link on. Every page sets its own editUrl (from
+        // sync-content.mjs), because this base would be joined with the
+        // generated src/content/docs/ path.
+        baseUrl: 'https://github.com/stillwater-sc/mp-ode/edit/main/docs/',
       },
       sidebar: [
         {
@@ -30,7 +33,9 @@ export default defineConfig({
         },
         {
           label: 'Roadmap',
-          autogenerate: { directory: 'roadmap' },
+          // Explicit, so the sidebar keeps the label "Milestones" while the
+          // page takes its title from docs/roadmap.md's H1.
+          items: [{ label: 'Milestones', slug: 'roadmap/milestones' }],
         },
         {
           label: 'Related',
