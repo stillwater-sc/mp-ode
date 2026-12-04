@@ -1,0 +1,56 @@
+---
+title: Mixed-Precision ODE Solvers
+description: Header-only C++20 ODE integrators under custom arithmetic, composing MTL5 and Universal
+template: splash
+hero:
+  tagline: "Explore ODE integrators under custom arithmetic (half precision, posits, ...) by composing MTL5 linear algebra with Universal number systems."
+  actions:
+    - text: Get Started
+      link: /mp-ode/getting-started/installation/
+      icon: right-arrow
+      variant: primary
+    - text: View on GitHub
+      link: https://github.com/stillwater-sc/mp-ode
+      icon: external
+---
+
+import { Card, CardGrid } from '@astrojs/starlight/components';
+
+## The Integration Layer
+
+mp-ode composes two header-only libraries:
+[MTL5](https://github.com/stillwater-sc/mtl5) for linear algebra and
+[Universal](https://github.com/stillwater-sc/universal) for parameterized number
+systems. Together they make it possible to run ODE integrators under custom
+arithmetic.
+
+MTL5 deliberately has **no dependency on Universal**: it is the general
+linear-algebra layer. mp-ode is the integration layer where MTL5's algorithms
+meet Universal's number types.
+
+## Where It Stands
+
+The composition layer is bootstrapped. The `euler_precision` demo integrates
+the linear decay ODE $y' = -y$, $y(0) = 1$, over $[0, 1]$ with forward Euler,
+and prints the error $|y(1) - e^{-1}|$ in `double`, `float`, `cfloat<16,5>` and
+`posit<16,2>`. The integrator is value-type generic; the number system is a
+template parameter.
+
+The next milestones are a value-type-generic integrator library (explicit and
+implicit steppers) and mixed-precision studies. See the
+[roadmap](/mp-ode/roadmap/milestones/).
+
+<CardGrid>
+  <Card title="Header-Only C++20" icon="setting">
+    An INTERFACE library, `sw::mp_ode`, with headers under `include/sw/mp_ode/`.
+  </Card>
+  <Card title="Universal Number Types" icon="puzzle">
+    Step in IEEE `double` and `float`, `cfloat`, `posit`, or other Universal arithmetic types.
+  </Card>
+  <Card title="MTL5 Linear Algebra" icon="open-book">
+    Implicit steppers will drive MTL5 linear solvers, where mixed-precision linear algebra enters.
+  </Card>
+  <Card title="Dependencies Fetched" icon="rocket">
+    MTL5 and Universal are found with `find_package` or fetched automatically with FetchContent.
+  </Card>
+</CardGrid>
